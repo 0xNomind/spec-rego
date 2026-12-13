@@ -9,6 +9,7 @@ import { Env } from '../core/env.js';
 import { evalBody, evaluate } from '../core/eval.js';
 import { defineNode, defineSyntax } from '../core/registry.js';
 import { setOf } from '../core/value.js';
+import './set-compr/safety.js';
 
 function collect(pattern, names) {
   if (pattern === null || pattern === undefined) return;
