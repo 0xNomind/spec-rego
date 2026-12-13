@@ -9,23 +9,12 @@
 // locals the body declares (rewriteLocalVars: `:=` targets, `some` and `some … in` variables) are the
 // comprehension's own, so the body runs with no outer binding of them.
 
-import { walk } from '../core/ast-walk.js';
 import { Env } from '../core/env.js';
 import { CODES, regoError } from '../core/errors.js';
 import { evalBody, evaluate } from '../core/eval.js';
 import { defineNode, defineSyntax } from '../core/registry.js';
 import { equal, keyOf, objectOf } from '../core/value.js';
-
-const EVALUATED = new Set(['Ref', 'Call', 'ArrayCompr', 'SetCompr', 'ObjectCompr']);
-
-function needsEval(term) {
-  let found = false;
-  walk([term], (n) => {
-    if (EVALUATED.has(n.kind)) found = true;
-    return !found;
-  });
-  return found;
-}
+import { needsEval } from './object-compr/safety.js';
 
 // The terms a body literal declares as locals: a `:=` target, the variables of `some`, a `some … in` key and value.
 function declarations(literal) {
